@@ -16,12 +16,19 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-
+         
       - name: Configure AWS credentials (OIDC)
         uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: arn:aws:iam::212648502628:role/GithubActions
           aws-region: ap-south-1
+
+      - name: Create dev.tfvars
+        run: |
+          cat <<EOF > dev.tfvars
+          region        = "${{ secrets.TF_VAR_region }}"
+          instance_type = "${{ secrets.TF_VAR_instance_type }}"
+          EOF
 
       - name: Setup Terraform
         uses: hashicorp/setup-terraform@v3
